@@ -1,0 +1,73 @@
+{
+  "header": {
+    "name": "Jane Doe",
+    "address": "123 Academic Way, Cambridge, MA 02138",
+    "phone": "(617) 555-0100",
+    "email": "jane.doe@email.com",
+    "linkedin": "linkedin.com/in/janedoe",
+    "website": "janedoe.me"
+  },
+  "education": [
+    {
+      "institution": "Harvard University",
+      "location": "Cambridge, MA",
+      "degree": "Bachelor of Arts in Computer Science",
+      "date": "Expected May 2026",
+      "details": [
+        "GPA: 3.9/4.0",
+        "Relevant Coursework: Data Structures, Algorithms, Web Development, Machine Learning",
+        "Honors: John Harvard Scholar (Top 5% of class)"
+      ]
+    },
+    {
+      "institution": "Example High School",
+      "location": "Boston, MA",
+      "degree": "High School Diploma",
+      "date": "May 2022",
+      "details": [
+        "Valedictorian",
+        "National Merit Scholar"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Tech Innovations Inc.",
+      "location": "San Francisco, CA",
+      "title": "Software Engineering Intern",
+      "date": "June 2025 - August 2025",
+      "bullets": [
+        "Developed a full-stack dashboard using React and Node.js, increasing team productivity by 15%",
+        "Optimized SQL queries, reducing database load times by 20% across main application modules",
+        "Collaborated with cross-functional teams to design and implement new API endpoints"
+      ]
+    },
+    {
+      "company": "University Research Lab",
+      "location": "Cambridge, MA",
+      "title": "Research Assistant",
+      "date": "September 2024 - May 2025",
+      "bullets": [
+        "Assisted in data collection and analysis for a study on distributed systems performance",
+        "Wrote Python scripts to automate data cleaning, saving researchers 10 hours per week",
+        "Presented findings at a regional undergraduate research conference"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "organization": "Harvard Computer Society",
+      "role": "Vice President",
+      "date": "August 2024 - Present",
+      "bullets": [
+        "Organized weekly technical workshops for over 50 undergraduate students",
+        "Led the planning for the annual campus-wide hackathon with 200+ participants"
+      ]
+    }
+  ],
+  "skills": {
+    "languages": ["JavaScript (ES6+)", "Python", "Java", "SQL", "C++"],
+    "technologies": ["React", "Node.js", "Git", "Docker", "AWS", "HTML5/CSS3"],
+    "interests": ["Open Source Development", "Photography", "Running"]
+  }
+}
