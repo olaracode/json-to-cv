@@ -1,4 +1,4 @@
-const CV_FILE = "./demo-cv.json";
+const CV_FILE = "./cv/cv-es.json";
 
 const translations = {
   en: {
@@ -7,7 +7,10 @@ const translations = {
     activities: "Activities & Leadership",
     skills: "Skills & Interests",
     languages: "Languages",
-    technologies: "Technologies",
+    frontend: "Frontend",
+    backend: "Backend",
+    databases: "Databases",
+    tools: "Tools",
     interests: "Interests",
   },
   es: {
@@ -16,7 +19,10 @@ const translations = {
     activities: "Actividades y Liderazgo",
     skills: "Habilidades e Intereses",
     languages: "Idiomas",
-    technologies: "Tecnologías",
+    frontend: "Frontend",
+    backend: "Backend",
+    databases: "Bases de Datos",
+    tools: "Herramientas",
     interests: "Intereses",
   },
 };
@@ -48,17 +54,18 @@ function renderCV(data) {
   container.innerHTML = ""; // Clear loading state
 
   // Header
-  const header = document.createElement("header");
+  const header = document.createElement('header');
   header.innerHTML = `
-        <h1>${data.header.name}</h1>
-        <div class="contact-info">
-            <span>${data.header.address}</span>
-            <span>${data.header.phone}</span>
-            <span>${data.header.email}</span>
-            ${data.header.linkedin ? `<span>${data.header.linkedin}</span>` : ""}
-            ${data.header.website ? `<span>${data.header.website}</span>` : ""}
-        </div>
-    `;
+      <h1>${data.header.name}</h1>
+      ${data.header.title ? `<div class="profile-title" style="font-weight: bold; font-size: 11pt; margin-bottom: 4pt; text-align: center;">${data.header.title}</div>` : ''}
+      <div class="contact-info">
+          <span>${data.header.address}</span>
+          ${data.header.phone ? `<span>${data.header.phone}</span>` : ''}
+          <span><a href="mailto:${data.header.email}">${data.header.email}</a></span>
+          ${data.header.linkedin ? `<span><a href="${data.header.linkedin}" target="_blank">${data.header.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></span>` : ''}
+          ${data.header.website ? `<span><a href="${data.header.website}" target="_blank">${data.header.website.replace(/^https?:\/\/(www\.)?/, '')}</a></span>` : ''}
+      </div>
+  `;
   container.appendChild(header);
 
   // Education
@@ -76,9 +83,7 @@ function renderCV(data) {
                     <span>${edu.degree}</span>
                     <span class="date">${edu.date}</span>
                 </div>
-                <ul>
-                    ${edu.details.map((detail) => `<li>${detail}</li>`).join("")}
-                </ul>
+                ${edu.details && edu.details.length > 0 ? `<ul>${edu.details.map((detail) => `<li>${detail}</li>`).join("")}</ul>` : ""}
             `;
       eduSection.appendChild(entry);
     });
@@ -136,26 +141,16 @@ function renderCV(data) {
   if (data.skills) {
     const skillsSection = createSection(t.skills);
 
-    if (data.skills.languages) {
-      const langEntry = document.createElement("div");
-      langEntry.className = "skills-entry";
-      langEntry.innerHTML = `<strong>${t.languages}:</strong> ${data.skills.languages.join(", ")}`;
-      skillsSection.appendChild(langEntry);
-    }
-
-    if (data.skills.technologies) {
-      const techEntry = document.createElement("div");
-      techEntry.className = "skills-entry";
-      techEntry.innerHTML = `<strong>${t.technologies}:</strong> ${data.skills.technologies.join(", ")}`;
-      skillsSection.appendChild(techEntry);
-    }
-
-    if (data.skills.interests) {
-      const interestEntry = document.createElement("div");
-      interestEntry.className = "skills-entry";
-      interestEntry.innerHTML = `<strong>${t.interests}:</strong> ${data.skills.interests.join(", ")}`;
-      skillsSection.appendChild(interestEntry);
-    }
+    Object.entries(data.skills).forEach(([key, values]) => {
+      if (Array.isArray(values) && values.length > 0) {
+        const entry = document.createElement("div");
+        entry.className = "skills-entry";
+        // Use translation if available, otherwise capitalize key
+        const label = t[key] || key.charAt(0).toUpperCase() + key.slice(1);
+        entry.innerHTML = `<strong>${label}:</strong> ${values.join(", ")}`;
+        skillsSection.appendChild(entry);
+      }
+    });
 
     container.appendChild(skillsSection);
   }
